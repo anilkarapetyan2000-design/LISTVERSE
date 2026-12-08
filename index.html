@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LISTVERSE | Python Lists</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <!-- HOME PAGE -->
+    <main id="homePage" class="page active">
+        <nav class="navbar">
+            <div class="logo">LIST<span>VERSE</span></div>
+            <div class="nav-label">PYTHON LEARNING EXPERIENCE</div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-tag">✦ WELCOME TO THE FUTURE</div>
+
+            <h1>THE WORLD OF<br>
+                <span>PYTHON LISTS</span>
+            </h1>
+
+            <p>
+                Բացահայտիր նոր աշխարհներ, լուծիր խնդիրներ
+                և փորձիր քո Python գիտելիքները։
+            </p>
+
+            <div class="hero-info">
+                <div>
+                    <strong>10</strong>
+                    <small>MISSIONS</small>
+                </div>
+                <div>
+                    <strong>10</strong>
+                    <small>POINTS</small>
+                </div>
+                <div>
+                    <strong>∞</strong>
+                    <small>POSSIBILITIES</small>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="startMissions()">
+                ENTER THE WORLD <span>→</span>
+            </button>
+
+            <div class="hero-bottom">A NEW PYTHON ADVENTURE BEGINS</div>
+        </section>
+    </main>
+
+    <!-- MISSIONS PAGE -->
+    <main id="missionPage" class="page">
+        <nav class="navbar">
+            <div class="logo">LIST<span>VERSE</span></div>
+            <div class="score">SCORE: <span id="score">0</span>/10</div>
+        </nav>
+
+        <section class="mission-container">
+
+            <div class="progress-info">
+                <span id="missionNumber">MISSION 01 / 10</span>
+                <span id="progressPercent">0% COMPLETED</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <div class="mission-card">
+                <div class="mission-visual" id="missionVisual">
+                    <div class="visual-overlay">
+                        <span id="missionCategory">WORLD 01</span>
+                        <h2 id="missionTitle">SMART SUPERMARKET</h2>
+                    </div>
+                </div>
+
+                <div class="mission-content">
+                    <div class="story-label">✦ YOUR STORY</div>
+
+                    <p id="missionStory" class="story"></p>
+
+                    <div class="task-box">
+                        <h3>YOUR MISSION</h3>
+                        <p id="missionTask"></p>
+                        <pre id="missionData"></pre>
+                    </div>
+
+                    <div class="editor-heading">
+                        <span>PYTHON CODE EDITOR</span>
+                        <span>● PYTHON</span>
+                    </div>
+
+                    <textarea
+                        id="codeEditor"
+                        spellcheck="false"
+                        placeholder="# Գրիր քո Python կոդը այստեղ..."
+                    ></textarea>
+
+                    <div class="editor-actions">
+                        <button class="run-btn" id="runButton" onclick="runCode()">
+                            ▶ RUN CODE
+                        </button>
+                        <button class="hint-btn" onclick="showHint()">
+                            ? HINT
+                        </button>
+                    </div>
+
+                    <div id="outputBox" class="output-box">
+                        <div class="output-title">OUTPUT TERMINAL</div>
+                        <pre id="output">Waiting for your code...</pre>
+                    </div>
+
+                    <div id="hintBox" class="hint-box hidden"></div>
+
+                    <div id="feedback" class="feedback"></div>
+
+                    <button
+                        id="nextButton"
+                        class="next-btn hidden"
+                        onclick="nextMission()"
+                    >
+                        NEXT MISSION →
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RESULTS PAGE -->
+    <main id="resultsPage" class="page">
+        <nav class="navbar">
+            <div class="logo">LIST<span>VERSE</span></div>
+        </nav>
+
+        <section class="results-container">
+            <div class="hero-tag">✦ MISSION COMPLETED</div>
+            <h1>YOUR <span>RESULT</span></h1>
+
+            <div class="final-score">
+                <strong id="finalScore">0</strong>
+                <span>/ 10 POINTS</span>
+            </div>
+
+            <p id="resultMessage"></p>
+
+            <button class="start-btn" onclick="location.reload()">
+                PLAY AGAIN →
+            </button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
